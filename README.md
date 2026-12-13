@@ -13,3 +13,8 @@ Requires Node 24 (see `.nvmrc`) and pnpm.
 | `pnpm build`   | Build the static site to `./dist/`         |
 | `pnpm preview` | Serve the build locally                    |
 | `pnpm check`   | Type-check `.astro`, `.ts` and `.tsx` files |
+
+## Branches
+
+- `dev`: day-to-day work happens here.
+- `main`: what's live. Changes reach it from `dev`, and pushes to `main` deploy to GitHub Pages.
