@@ -16,5 +16,4 @@ Requires Node 24 (see `.nvmrc`) and pnpm.
 
 ## Branches
 
-- `dev`: day-to-day work happens here.
-- `main`: what's live. Changes reach it from `dev`, and pushes to `main` deploy to GitHub Pages.
+`main` is live: work happens on feature branches, merged into `main` through PRs, and every merge deploys to GitHub Pages.
