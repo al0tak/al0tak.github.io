@@ -1,3 +1,7 @@
+# al0tak.github.io
+
+Personal "business card" website with a blog, built with Astro. It deploys to GitHub Pages, so the output is fully static: no server, no SSR, no API routes.
+
 ## Ways of working
 
 - `main` is live: every merge into it deploys the site to GitHub Pages. Never push to it directly (a ruleset blocks it).
