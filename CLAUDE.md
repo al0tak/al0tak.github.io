@@ -23,6 +23,12 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 shadcn/ui components live in `src/components/primitives/<name>/<name>.tsx` (the CLI emits flat files into `primitives/`, so move each into its folder after adding). We tweak them there to fit our design; more component folders will come later.
 
+Composites, which combine primitives and plain HTML elements, live in `src/components/composites/<name>/<name>.tsx`.
+
+## Naming
+
+All files and folders use kebab-case. Exception: names a tool or convention requires (`CLAUDE.md`, `README.md`, `package.json`, `astro.config.mjs`, `components.json`, Astro dynamic route files).
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
