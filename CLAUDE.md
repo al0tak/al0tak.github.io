@@ -1,6 +1,6 @@
 # al0tak.github.io
 
-Personal "business card" website with a blog, built with Astro. It deploys to GitHub Pages, so the output is fully static: no server, no SSR, no API routes.
+Personal "business card" website, built with Astro. It deploys to GitHub Pages, so the output is fully static: no server, no SSR, no API routes.
 
 ## Ways of working
 
