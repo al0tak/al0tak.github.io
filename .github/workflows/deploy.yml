@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     name: build
+    # workflow_dispatch can't be limited to a branch, so skip manual runs from anything but main
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -26,6 +28,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm check
       - run: pnpm build
       - uses: actions/upload-pages-artifact@v5
         with:
