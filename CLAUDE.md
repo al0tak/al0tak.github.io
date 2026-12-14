@@ -1,3 +1,10 @@
+## Ways of working
+
+- `main` is live: every merge into it deploys the site to GitHub Pages. Never push to it directly (a ruleset blocks it).
+- Work in progress lives in `dev`. Open PRs against `dev`.
+- To release, open a PR from `dev` into `main`. CI (`.github/workflows/checks.yml`: astro check, build, dependency review) runs on it, and only `dev` may target `main`.
+- On merge, `deploy.yml` runs the same checks, uploads `dist/` as a Pages artifact, and GitHub Pages publishes it.
+
 ## Development
 
 When starting the dev server, use background mode:
