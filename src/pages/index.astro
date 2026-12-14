@@ -1,22 +1,10 @@
 ---
-import '@/styles/global.css';
-import { ConstructionBanner } from '@/components/composites/construction-banner/construction-banner';
+import BaseLayout from '@/layouts/base-layout.astro';
 import { Button } from '@/components/primitives/button/button';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Artem Trubin</title>
-	</head>
-	<body>
-		<ConstructionBanner />
-		<h1>Artem Trubin</h1>
-		<p>Frontend Engineer. Site coming soon.</p>
-		<Button>Get in touch</Button>
-	</body>
-</html>
+<BaseLayout title="Artem Trubin">
+	<h1>Artem Trubin</h1>
+	<p>Frontend Engineer. Site coming soon.</p>
+	<Button>Get in touch</Button>
+</BaseLayout>
