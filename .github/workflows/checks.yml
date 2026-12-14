@@ -1,0 +1,40 @@
+name: Checks
+
+# Shared checks, used by ci.yml (PRs into main) and deploy.yml (before publishing).
+# Add new checks here so both run them.
+on:
+  workflow_call:
+    inputs:
+      upload-pages-artifact:
+        description: Upload dist/ for deploy-pages after the build
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Dependency review (PRs only)
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Audit dependencies (warning only)
+        run: pnpm audit --audit-level=high || echo "::warning::pnpm audit reported high or critical vulnerabilities (or could not run). See the step log."
+      - run: pnpm check
+      - run: pnpm build
+      - if: inputs.upload-pages-artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
