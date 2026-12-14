@@ -7,42 +7,39 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
-    name: build
+  guard:
+    name: guard
     runs-on: ubuntu-latest
     steps:
-      - if: github.ref != 'refs/heads/main'
+      - name: Deploy only from main
+        if: github.ref != 'refs/heads/main'
         run: |
-          echo "::error::Deploy only runs from main, but this run is on '${{ github.ref_name }}'."
+          echo "::error::Deploy only runs from main, but this run is on '$GITHUB_REF_NAME'."
           exit 1
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm check
-      - run: pnpm build
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
+
+  build:
+    name: build
+    needs: guard
+    uses: ./.github/workflows/checks.yml
+    with:
+      upload-pages-artifact: true
 
   deploy:
     name: deploy
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
