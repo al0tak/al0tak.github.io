@@ -27,4 +27,5 @@ jobs:
 
   ci:
     name: ci
+    needs: source-branch
     uses: ./.github/workflows/checks.yml

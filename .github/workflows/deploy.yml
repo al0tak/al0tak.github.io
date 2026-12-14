@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  guard:
-    name: guard
+  main-only-guard:
+    name: main-only-guard
     runs-on: ubuntu-latest
     steps:
       - name: Deploy only from main
@@ -25,7 +25,7 @@ jobs:
 
   build:
     name: build
-    needs: guard
+    needs: main-only-guard
     uses: ./.github/workflows/checks.yml
     with:
       upload-pages-artifact: true
