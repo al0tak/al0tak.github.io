@@ -1,0 +1,30 @@
+---
+import '@/styles/global.css';
+import { ConstructionBanner } from '@/components/composites/construction-banner/construction-banner';
+
+interface Props {
+	title: string;
+	description?: string;
+	lang?: string;
+}
+
+const { title, description, lang = 'en' } = Astro.props;
+---
+
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		{description && <meta name="description" content={description} />}
+		<title>{title}</title>
+	</head>
+	<body>
+		<ConstructionBanner />
+		<main>
+			<slot />
+		</main>
+	</body>
+</html>

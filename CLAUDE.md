@@ -26,6 +26,8 @@ shadcn/ui components live in `src/components/primitives/<name>/<name>.tsx` (the 
 
 Composites, which combine primitives and plain HTML elements, live in `src/components/composites/<name>/<name>.tsx`.
 
+Layouts live in `src/layouts/<name>.astro`; every page wraps itself in `base-layout`. Use `.astro` for page structure (pages, layouts) and React `.tsx` for UI components.
+
 ## Naming
 
 All files and folders use kebab-case. Exception: names a tool or convention requires (`CLAUDE.md`, `README.md`, `package.json`, `astro.config.mjs`, `components.json`, Astro dynamic route files).
