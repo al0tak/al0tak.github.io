@@ -4,10 +4,11 @@ Personal "business card" website, built with Astro. It deploys to GitHub Pages, 
 
 ## Ways of working
 
-- `main` is live: every merge into it deploys the site to GitHub Pages. Never push to it directly (a ruleset blocks it).
-- Work in progress lives in `dev`. Open PRs against `dev`.
-- To release, open a PR from `dev` into `main`. CI (`.github/workflows/checks.yml`: astro check, build, dependency review) runs on it, and only `dev` may target `main`.
-- On merge, `deploy.yml` runs the same checks, uploads `dist/` as a Pages artifact, and GitHub Pages publishes it.
+- `main` is the only long-lived branch and it is live: every merge into it deploys the site.
+- Work on a feature branch and open a PR into `main`. CI (`.github/workflows/checks.yml`: dependency review, astro check, build) runs on every PR, and it must pass before merging. PRs are squash-merged.
+- For bigger work, collect PRs in a buffer branch made from `main` (the same CI runs on PRs into it), then merge the buffer into `main` when it's ready to go live.
+- On merge, `deploy.yml` runs the same checks on `main`, uploads `dist/` as a Pages artifact, and GitHub Pages publishes it. Never push to `main` directly (a ruleset blocks it).
+- Preview locally with `pnpm build && pnpm preview`: it serves exactly the files that get deployed.
 
 ## Development
 
