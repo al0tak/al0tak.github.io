@@ -28,6 +28,10 @@ Composites, which combine primitives and plain HTML elements, live in `src/compo
 
 Layouts live in `src/layouts/<name>.astro`; every page wraps itself in `base-layout`. Use `.astro` for page structure (pages, layouts) and React `.tsx` for UI components.
 
+## Theming
+
+Light/dark is the `dark` class on `<html>`, set before paint by an inline script in `base-layout`'s head; the choice lives in `localStorage` key `theme` (`light`/`dark`) and falls back to the system `prefers-color-scheme`.
+
 ## Naming
 
 All files and folders use kebab-case. Exception: names a tool or convention requires (`CLAUDE.md`, `README.md`, `package.json`, `astro.config.mjs`, `components.json`, Astro dynamic route files).
