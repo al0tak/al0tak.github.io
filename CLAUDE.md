@@ -19,6 +19,10 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Components
+
+shadcn/ui components live in `src/components/primitives/<name>/<name>.tsx` (the CLI emits flat files into `primitives/`, so move each into its folder after adding). We tweak them there to fit our design; more component folders will come later.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
