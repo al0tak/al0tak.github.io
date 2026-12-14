@@ -1,0 +1,45 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  main-only-guard:
+    name: main-only-guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy only from main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Deploy only runs from main, but this run is on '$GITHUB_REF_NAME'."
+          exit 1
+
+  build:
+    name: build
+    needs: main-only-guard
+    uses: ./.github/workflows/checks.yml
+    with:
+      upload-pages-artifact: true
+
+  deploy:
+    name: deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

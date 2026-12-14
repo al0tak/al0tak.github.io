@@ -1,0 +1,6 @@
+# Don't install package versions published less than 3 days ago (in minutes).
+# Most malicious releases are caught and pulled within that window.
+minimumReleaseAge: 4320
+
+# `pnpm add` writes exact versions (no ^) to package.json.
+savePrefix: ''
