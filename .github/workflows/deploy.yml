@@ -17,10 +17,12 @@ concurrency:
 jobs:
   build:
     name: build
-    # workflow_dispatch can't be limited to a branch, so skip manual runs from anything but main
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      - if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Deploy only runs from main, but this run is on '${{ github.ref_name }}'."
+          exit 1
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
