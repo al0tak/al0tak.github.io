@@ -30,7 +30,7 @@ Layouts live in `src/layouts/<name>.astro`; every page wraps itself in `base-lay
 
 ## Theming
 
-Light/dark is the `dark` class on `<html>`, set before paint by an inline script in `base-layout`'s head; the choice lives in `localStorage` key `theme` (`light`/`dark`) and falls back to the system `prefers-color-scheme`.
+The theme is `light`, `dark` or `system` (the default, which follows `prefers-color-scheme` live). The choice is stored in `localStorage` key `theme` and mirrored to `data-theme` on `<html>`; the resulting look is the `dark` class on `<html>`. An inline script in `base-layout`'s head sets both before paint and exposes `window.setTheme(theme)`; change the theme only through it.
 
 ## Naming
 
