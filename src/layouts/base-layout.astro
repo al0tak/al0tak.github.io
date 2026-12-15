@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import { ThemeSwitcher } from '@/components/composites/theme-switcher/theme-switcher';
 import { ConstructionBanner } from '@/components/composites/construction-banner/construction-banner';
 
 interface Props {
@@ -13,6 +14,32 @@ const { title, description, lang = 'en' } = Astro.props;
 
 <html lang={lang}>
 	<head>
+		<script is:inline>
+			// Runs before first paint. On <html>, `data-theme` is the choice
+			// (light/dark/system) and the `dark` class is the resulting look.
+			(function () {
+				var root = document.documentElement;
+				var media = window.matchMedia('(prefers-color-scheme: dark)');
+				function applyTheme(theme) {
+					root.dataset.theme = theme;
+					root.classList.toggle('dark', theme === 'dark' || (theme === 'system' && media.matches));
+				}
+				window.setTheme = function (theme) {
+					applyTheme(theme);
+					try {
+						localStorage.setItem('theme', theme);
+					} catch (e) {}
+				};
+				var stored = null;
+				try {
+					stored = localStorage.getItem('theme');
+				} catch (e) {}
+				applyTheme(stored === 'light' || stored === 'dark' ? stored : 'system');
+				media.addEventListener('change', function () {
+					applyTheme(root.dataset.theme);
+				});
+			})();
+		</script>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -23,6 +50,9 @@ const { title, description, lang = 'en' } = Astro.props;
 	</head>
 	<body>
 		<ConstructionBanner />
+		<header class="flex justify-end px-4 py-2">
+			<ThemeSwitcher client:load />
+		</header>
 		<main>
 			<slot />
 		</main>
