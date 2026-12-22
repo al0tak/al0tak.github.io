@@ -26,11 +26,17 @@ shadcn/ui components live in `src/components/primitives/<name>/<name>.tsx` (the 
 
 Composites, which combine primitives and plain HTML elements, live in `src/components/composites/<name>/<name>.tsx`.
 
-Layouts live in `src/layouts/<name>.astro`; every page wraps itself in `base-layout`. Use `.astro` for page structure (pages, layouts) and React `.tsx` for UI components.
+Layouts live in `src/layouts/<name>.astro`; every page wraps itself in one. `sheet-layout` is for pages on the animated grid sheet (`/`, `/home`); `base-layout` is for the rest. Use `.astro` for page structure (pages, layouts) and React `.tsx` for UI components.
 
 ## Theming
 
 The theme is `light`, `dark` or `system` (the default, which follows `prefers-color-scheme` live). The choice is stored in `localStorage` key `theme` and mirrored to `data-theme` on `<html>`; the resulting look is the `dark` class on `<html>`. An inline script in `base-layout`'s head sets both before paint and exposes `window.setTheme(theme)`; change the theme only through it.
+
+`sheet-layout` pages are light only for now and don't run the theme script.
+
+## Page transitions
+
+`sheet-layout` pages use Astro's `<ClientRouter />` and share one `Sheet` island that persists across navigation (`transition:persist`). Each page only passes its `view`; when it changes, the sheet animates there from its current state, so direct opens, links and back/forward need no special handling. Motion is plain ease-out, never overshooting.
 
 ## Naming
 

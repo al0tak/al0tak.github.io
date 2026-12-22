@@ -1,0 +1,42 @@
+.sheet {
+  --paper: #f7f7f8;
+  --card-paper: #ffffff;
+  --grid-thick: #dcdfe3;
+  --grid-thin: #ebecef;
+  --ink: #1d1d1f;
+  --pill: rgb(232 232 235 / 0.92);
+  --rim: #bac4ce;
+  --lettering-fill: #cbcbcb;
+  --lettering-line: #1d1d1f;
+  --yellow: #f2dc94;
+  --violet: #c7b8ee;
+  --green: #aedbbd;
+  --peach: #f5b8a0;
+  --sky: #a9cbed;
+  --pink: #efb5ca;
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  /* Children size themselves with cqh, so the server-rendered page is right without measuring. */
+  container-type: size;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+/* 24px squares with a thicker line every 120px. */
+.sheet-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-thick) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-thick) 1px, transparent 1px),
+    linear-gradient(var(--grid-thin) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-thin) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+}
